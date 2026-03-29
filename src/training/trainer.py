@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Optional
 
-from ultralytics import YOLO
+from ultralytics import YOLO #type:ignore
 
 from src.common.constants import PROJECT_ROOT
 

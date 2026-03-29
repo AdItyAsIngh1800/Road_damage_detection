@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from ultralytics import YOLO
+from ultralytics import YOLO #type:ignore
 
 
 class ModelEvaluator:
