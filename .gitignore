@@ -43,3 +43,5 @@ outputs/visualizations/*
 htmlcov/
 
 /data/
+
+runs/
