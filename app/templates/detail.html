@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prediction Detail</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>Prediction Detail</h1>
+
+        <a href="/history" class="back-link">← Back to History</a>
+
+        <div class="image-grid">
+            <div class="image-card">
+                <h2>Input</h2>
+                <img src="{{ prediction.image_path }}" />
+            </div>
+
+            <div class="image-card">
+                <h2>Output</h2>
+                <img src="{{ prediction.output_path }}" />
+            </div>
+        </div>
+
+        <div class="detections-card">
+            <h2>Detections</h2>
+
+            {% if detections %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Class ID</th>
+                        <th>Confidence</th>
+                        <th>Bounding Box</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for d in detections %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ d.class_id }}</td>
+                        <td>{{ d.confidence }}</td>
+                        <td>
+                            ({{ d.bbox.x1 }}, {{ d.bbox.y1 }},
+                             {{ d.bbox.x2 }}, {{ d.bbox.y2 }})
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+                <p>No detections found.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
