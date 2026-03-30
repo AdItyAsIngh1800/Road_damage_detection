@@ -24,6 +24,7 @@ UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 @router.get("/", response_class=HTMLResponse)
 async def home(request: Request):
     return templates.TemplateResponse(
+        request,
         "index.html",
         {"request": request},
     )
@@ -58,6 +59,7 @@ async def predict(
         input_relative = "/" + result["image_path"].replace("\\", "/")
 
         return templates.TemplateResponse(
+            request,
             "result.html",
             {
                 "request": request,
