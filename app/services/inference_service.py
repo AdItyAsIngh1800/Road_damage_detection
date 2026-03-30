@@ -61,9 +61,15 @@ class InferenceService:
         output_relative = output_path.resolve().relative_to(outputs_root)
         input_relative = image_path.resolve().relative_to(outputs_root)
 
+        summary: Dict[str, int] = {}
+        for det in detections:
+            name = det["class_name"]
+            summary[name] = summary.get(name, 0) + 1
+
         return {
             "image_path": f"/outputs/{input_relative.as_posix()}",
             "output_path": f"/outputs/{output_relative.as_posix()}",
             "detections": detections,
             "confidence": confidence,
+            "summary": summary,
         }
