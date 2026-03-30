@@ -24,6 +24,23 @@
         </div>
 
         <div class="detections-card">
+            <h2>Summary</h2>
+
+            {% if summary %}
+                <div class="summary-grid">
+                    {% for key, value in summary.items() %}
+                    <div class="summary-card">
+                        <h3>{{ key }}</h3>
+                        <p>{{ value }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No detections found.</p>
+            {% endif %}
+        </div>
+
+        <div class="detections-card">
             <h2>Detections</h2>
             <p><strong>Confidence Threshold:</strong> {{ confidence }}</p>
 
