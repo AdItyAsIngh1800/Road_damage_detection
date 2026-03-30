@@ -34,6 +34,7 @@ async def home(request: Request):
 async def predict(
     request: Request,
     file: UploadFile = File(...),
+    confidence: float = Form(0.25),
     response_type: str = Form("html"),
 ):
     if not file.filename:
@@ -45,7 +46,7 @@ async def predict(
         with open(file_path, "wb") as buffer:
             shutil.copyfileobj(file.file, buffer)
 
-        result = inference_service.predict_image(file_path)
+        result = inference_service.predict_image(file_path, confidence)
 
         if response_type == "json":
             return JSONResponse(
@@ -63,6 +64,7 @@ async def predict(
                 "input_image": result["image_path"],
                 "output_image": result["output_path"],
                 "detections": result["detections"],
+                "confidence": result["confidence"],
             },
         )
 
