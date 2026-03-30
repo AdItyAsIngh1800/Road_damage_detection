@@ -65,6 +65,7 @@ async def predict(
                 "output_image": result["output_path"],
                 "detections": result["detections"],
                 "confidence": result["confidence"],
+                "summary": result["summary"],
             },
         )
 
