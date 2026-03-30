@@ -45,3 +45,10 @@ htmlcov/
 /data/
 
 runs/
+
+outputs/
+
+yolov8s.pt
+
+
+road_damage.db
