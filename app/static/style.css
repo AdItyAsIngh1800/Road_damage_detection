@@ -155,3 +155,9 @@ th {
     border-radius: 8px;
     border: 1px solid #ccc;
 }
+
+.history-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}

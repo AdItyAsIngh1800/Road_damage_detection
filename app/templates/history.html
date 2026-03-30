@@ -15,7 +15,7 @@
         {% if predictions %}
             <div class="history-grid">
                 {% for item in predictions %}
-                <div class="history-card">
+                <a href="/prediction/{{ item.id }}" class="history-card">
                     <div class="history-header">
                         <span>ID: {{ item.id }}</span>
                     </div>
@@ -31,7 +31,7 @@
                             <img src="{{ item.output_path }}" />
                         </div>
                     </div>
-                </div>
+                </a>
                 {% endfor %}
             </div>
         {% else %}
