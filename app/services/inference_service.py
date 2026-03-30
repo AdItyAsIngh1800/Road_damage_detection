@@ -1,22 +1,24 @@
 from pathlib import Path
 from typing import Any, Dict, List
 
+from sqlalchemy.orm import Session
+
+from app.db.session import SessionLocal
+from app.db.models.prediction import Prediction
+from app.db.models.detection import Detection
+
 from src.common.constants import OUTPUTS_DIR
 from src.inference.predictor import RoadDamagePredictor
 from src.inference.visualizer import PredictionVisualizer
 
 
 class InferenceService:
-    """
-    Handles model loading and inference execution.
-    """
-
     def __init__(self, model_path: Path) -> None:
         self.predictor = RoadDamagePredictor(model_path=model_path)
         self.visualizer = PredictionVisualizer()
 
     def predict_image(self, image_path: Path) -> Dict[str, Any]:
-        detections: List[Dict[str, Any]] = self.predictor.predict(image_path)
+        detections = self.predictor.predict(image_path)
 
         output_path = OUTPUTS_DIR / "predictions" / f"{image_path.stem}_api.jpg"
 
@@ -25,6 +27,38 @@ class InferenceService:
             detections=detections,
             output_path=output_path,
         )
+
+        db: Session = SessionLocal()
+
+        try:
+            # Save prediction
+            prediction = Prediction(
+                image_path=str(image_path),
+                output_path=str(output_path),
+            )
+            db.add(prediction)
+            db.commit()
+            db.refresh(prediction)
+
+            # Save detections
+            for det in detections:
+                bbox = det["bbox"]
+
+                detection = Detection(
+                    prediction_id=prediction.id,
+                    class_id=det["class_id"],
+                    confidence=det["confidence"],
+                    x1=bbox["x1"],
+                    y1=bbox["y1"],
+                    x2=bbox["x2"],
+                    y2=bbox["y2"],
+                )
+                db.add(detection)
+
+            db.commit()
+
+        finally:
+            db.close()
 
         return {
             "image_path": str(image_path),
