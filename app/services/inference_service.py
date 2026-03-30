@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict
 
 from sqlalchemy.orm import Session
 
@@ -16,8 +16,8 @@ class InferenceService:
         self.predictor = RoadDamagePredictor(model_path=model_path)
         self.visualizer = PredictionVisualizer()
 
-    def predict_image(self, image_path: Path) -> Dict[str, Any]:
-        detections = self.predictor.predict(image_path)
+    def predict_image(self, image_path: Path, confidence: float = 0.25) -> Dict[str, Any]:
+        detections = self.predictor.predict_with_conf(image_path, confidence)
 
         output_path = OUTPUTS_DIR / "predictions" / f"{image_path.stem}_api.jpg"
 
@@ -65,4 +65,5 @@ class InferenceService:
             "image_path": f"/outputs/{input_relative.as_posix()}",
             "output_path": f"/outputs/{output_relative.as_posix()}",
             "detections": detections,
+            "confidence": confidence,
         }
