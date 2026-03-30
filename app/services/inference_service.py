@@ -3,10 +3,9 @@ from typing import Any, Dict, List
 
 from sqlalchemy.orm import Session
 
-from app.db.session import SessionLocal
-from app.db.models.prediction import Prediction
 from app.db.models.detection import Detection
-
+from app.db.models.prediction import Prediction
+from app.db.session import SessionLocal
 from src.common.constants import OUTPUTS_DIR
 from src.inference.predictor import RoadDamagePredictor
 from src.inference.visualizer import PredictionVisualizer
@@ -31,7 +30,6 @@ class InferenceService:
         db: Session = SessionLocal()
 
         try:
-            # Save prediction
             prediction = Prediction(
                 image_path=str(image_path),
                 output_path=str(output_path),
@@ -40,7 +38,6 @@ class InferenceService:
             db.commit()
             db.refresh(prediction)
 
-            # Save detections
             for det in detections:
                 bbox = det["bbox"]
 
@@ -60,8 +57,12 @@ class InferenceService:
         finally:
             db.close()
 
+        outputs_root = Path("outputs").resolve()
+        output_relative = output_path.resolve().relative_to(outputs_root)
+        input_relative = image_path.resolve().relative_to(outputs_root)
+
         return {
-            "image_path": str(image_path),
-            "output_path": str(output_path),
+            "image_path": f"/outputs/{input_relative.as_posix()}",
+            "output_path": f"/outputs/{output_relative.as_posix()}",
             "detections": detections,
         }
