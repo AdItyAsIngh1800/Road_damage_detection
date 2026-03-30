@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 
 from app.api.routes.health import router as health_router
 from app.api.routes.predict import router as predict_router
@@ -8,5 +9,8 @@ app = FastAPI(
     version="1.0.0",
 )
 
+app.mount("/static", StaticFiles(directory="app/static"), name="static")
+app.mount("/outputs", StaticFiles(directory="outputs"), name="outputs")
+
 app.include_router(health_router, prefix="/health", tags=["Health"])
-app.include_router(predict_router, prefix="/predict", tags=["Prediction"])
+app.include_router(predict_router, tags=["Prediction"])
