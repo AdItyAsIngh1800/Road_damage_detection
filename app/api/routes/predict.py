@@ -55,16 +55,13 @@ async def predict(
                 }
             )
 
-        output_relative = "/" + result["output_path"].replace("\\", "/")
-        input_relative = "/" + result["image_path"].replace("\\", "/")
-
         return templates.TemplateResponse(
             request,
             "result.html",
             {
                 "request": request,
-                "input_image": input_relative,
-                "output_image": output_relative,
+                "input_image": result["image_path"],
+                "output_image": result["output_path"],
                 "detections": result["detections"],
             },
         )
