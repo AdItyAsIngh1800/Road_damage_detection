@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>Prediction Result</h1>
+        <a href="/" class="back-link">← Back to upload</a>
+
+        <div class="image-grid">
+            <div class="image-card">
+                <h2>Uploaded Image</h2>
+                <img src="{{ input_image }}" alt="Uploaded image" />
+            </div>
+
+            <div class="image-card">
+                <h2>Detected Damage</h2>
+                <img src="{{ output_image }}" alt="Prediction output" />
+            </div>
+        </div>
+
+        <div class="detections-card">
+            <h2>Detections</h2>
+
+            {% if detections %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Class</th>
+                            <th>Confidence</th>
+                            <th>Bounding Box</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for det in detections %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ det.class_name }}</td>
+                            <td>{{ det.confidence }}</td>
+                            <td>
+                                ({{ det.bbox.x1 }}, {{ det.bbox.y1 }}, {{ det.bbox.x2 }}, {{ det.bbox.y2 }})
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No detections found.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
