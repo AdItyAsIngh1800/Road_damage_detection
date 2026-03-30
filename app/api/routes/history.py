@@ -1,13 +1,33 @@
+from pathlib import Path
+
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 
-from app.db.session import SessionLocal
 from app.db.models.prediction import Prediction
+from app.db.session import SessionLocal
 
 router = APIRouter()
 templates = Jinja2Templates(directory="app/templates")
+
+
+def to_web_output_url(path_str: str) -> str:
+    """
+    Convert stored DB path into a browser-safe /outputs/... URL.
+    Works for both:
+    - relative paths like outputs/predictions/file.jpg
+    - absolute paths like /Users/.../road_damage_app/outputs/predictions/file.jpg
+    """
+    normalized = Path(path_str.replace("\\", "/"))
+
+    parts = normalized.parts
+    if "outputs" in parts:
+        outputs_index = parts.index("outputs")
+        relative_parts = parts[outputs_index + 1 :]
+        return "/outputs/" + "/".join(relative_parts)
+
+    return "/" + path_str.replace("\\", "/")
 
 
 @router.get("/history", response_class=HTMLResponse)
@@ -25,8 +45,8 @@ def get_history(request: Request, response_type: str = "html"):
         data = [
             {
                 "id": p.id,
-                "image_path": "/" + p.image_path.replace("\\", "/"),
-                "output_path": "/" + p.output_path.replace("\\", "/"),
+                "image_path": to_web_output_url(p.image_path),
+                "output_path": to_web_output_url(p.output_path),
             }
             for p in predictions
         ]
