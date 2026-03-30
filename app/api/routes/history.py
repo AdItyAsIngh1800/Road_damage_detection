@@ -38,7 +38,7 @@ def get_history(request: Request, response_type: str = "html"):
 
         data = [
             {
-                "id": int(p.id),
+                "id": int(str(p.id)),
                 "image_path": to_web_output_url(str(p.image_path)),
                 "output_path": to_web_output_url(str(p.output_path)),
             }
