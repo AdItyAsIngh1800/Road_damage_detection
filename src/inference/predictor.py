@@ -64,3 +64,17 @@ class RoadDamagePredictor:
                 )
 
         return detections
+
+    def predict_with_conf(self, image_path: Path, conf: float, imgsz: int = 640) -> List[Dict[str, Any]]:
+        """
+        Run inference with a one-time confidence override.
+        """
+        original_conf = self.confidence_threshold
+        self.confidence_threshold = conf
+
+        try:
+            detections = self.predict(image_path, imgsz)
+        finally:
+            self.confidence_threshold = original_conf
+
+        return detections
