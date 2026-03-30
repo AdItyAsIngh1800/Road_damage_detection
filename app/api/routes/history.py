@@ -13,12 +13,6 @@ templates = Jinja2Templates(directory="app/templates")
 
 
 def to_web_output_url(path_str: str) -> str:
-    """
-    Convert stored DB path into a browser-safe /outputs/... URL.
-    Works for both:
-    - relative paths like outputs/predictions/file.jpg
-    - absolute paths like /Users/.../road_damage_app/outputs/predictions/file.jpg
-    """
     normalized = Path(path_str.replace("\\", "/"))
 
     parts = normalized.parts
@@ -44,9 +38,9 @@ def get_history(request: Request, response_type: str = "html"):
 
         data = [
             {
-                "id": p.id,
-                "image_path": to_web_output_url(p.image_path),
-                "output_path": to_web_output_url(p.output_path),
+                "id": int(p.id),
+                "image_path": to_web_output_url(str(p.image_path)),
+                "output_path": to_web_output_url(str(p.output_path)),
             }
             for p in predictions
         ]
