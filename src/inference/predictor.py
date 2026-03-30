@@ -21,22 +21,16 @@ class RoadDamagePredictor:
     def predict(self, image_path: Path, imgsz: int = 640) -> List[Dict[str, Any]]:
         """
         Run inference on a single image and return structured detections.
-
-        Output format:
-        [
-            {
-                "class_id": 0,
-                "class_name": "longitudinal_crack",
-                "confidence": 0.91,
-                "bbox": {
-                    "x1": 100,
-                    "y1": 50,
-                    "x2": 200,
-                    "y2": 120
-                }
-            }
-        ]
         """
+        if not image_path.exists():
+            raise FileNotFoundError(f"Image not found: {image_path}")
+
+        if not image_path.is_file():
+            raise ValueError(
+                f"Expected a single image file, but got: {image_path}. "
+                "Use an image path like data/raw/val/images/000001.jpg"
+            )
+
         results = self.model.predict(
             source=str(image_path),
             conf=self.confidence_threshold,
