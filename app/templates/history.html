@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prediction History</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>Prediction History</h1>
+
+        <a href="/" class="back-link">← Back to Upload</a>
+
+        {% if predictions %}
+            <div class="history-grid">
+                {% for item in predictions %}
+                <div class="history-card">
+                    <div class="history-header">
+                        <span>ID: {{ item.id }}</span>
+                    </div>
+
+                    <div class="history-images">
+                        <div>
+                            <p>Input</p>
+                            <img src="{{ item.image_path }}" />
+                        </div>
+
+                        <div>
+                            <p>Output</p>
+                            <img src="{{ item.output_path }}" />
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No predictions yet.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
