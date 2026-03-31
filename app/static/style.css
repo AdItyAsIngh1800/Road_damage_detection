@@ -303,3 +303,14 @@ th {
 .batch-link:hover {
     text-decoration: underline;
 }
+
+.eval-section {
+    margin-top: 30px;
+}
+
+.eval-img {
+    width: 100%;
+    max-width: 800px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
