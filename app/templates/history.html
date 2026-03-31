@@ -12,28 +12,39 @@
 
         <a href="/" class="back-link">← Back to Upload</a>
 
-        {% if predictions %}
-            <div class="history-grid">
-                {% for item in predictions %}
-                <a href="/prediction/{{ item.id }}" class="history-card">
-                    <div class="history-header">
-                        <span>ID: {{ item.id }}</span>
-                    </div>
+        {% if groups %}
+            {% for batch_id, items in groups.items() %}
+            <div class="batch-card">
+                <div class="history-header">
+                    <span>
+                        {% if batch_id.startswith("single-") %}
+                            Single Prediction
+                        {% else %}
+                            Batch: {{ batch_id }}
+                        {% endif %}
+                    </span>
+                    <span>Total Items: {{ items | length }}</span>
+                </div>
 
-                    <div class="history-images">
-                        <div>
-                            <p>Input</p>
-                            <img src="{{ item.image_path }}" />
-                        </div>
+                <div class="history-grid">
+                    {% for item in items %}
+                    <a href="/prediction/{{ item.id }}" class="history-card">
+                        <div class="history-images">
+                            <div>
+                                <p>Input</p>
+                                <img src="{{ item.image_path }}" alt="Input image" />
+                            </div>
 
-                        <div>
-                            <p>Output</p>
-                            <img src="{{ item.output_path }}" />
+                            <div>
+                                <p>Output</p>
+                                <img src="{{ item.output_path }}" alt="Output image" />
+                            </div>
                         </div>
-                    </div>
-                </a>
-                {% endfor %}
+                    </a>
+                    {% endfor %}
+                </div>
             </div>
+            {% endfor %}
         {% else %}
             <p>No predictions yet.</p>
         {% endif %}
