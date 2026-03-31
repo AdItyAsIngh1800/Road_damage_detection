@@ -7,6 +7,8 @@ from app.db.session import Base, engine
 from app.db.models import prediction, detection
 from app.api.routes.history import router as history_router
 from app.api.routes.prediction import router as prediction_router
+from app.api.routes.dashboard import router as dashboard_router
+
 
 Base.metadata.create_all(bind=engine)
 
@@ -22,3 +24,4 @@ app.include_router(health_router, prefix="/health", tags=["Health"])
 app.include_router(predict_router, tags=["Prediction"])
 app.include_router(history_router, tags=["History"])
 app.include_router(prediction_router, tags=["Prediction Detail"])
+app.include_router(dashboard_router, tags=["Dashboard"])
