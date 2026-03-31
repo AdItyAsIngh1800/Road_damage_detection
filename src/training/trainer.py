@@ -30,7 +30,7 @@ class ModelTrainer:
         epochs: int = 20,
         imgsz: int = 640,
         batch: int = 16,
-        device: str = "auto",
+        device: str = "cpu",
     ) -> Path:
         print(f"[INFO] Starting training: {experiment_name}")
         print(f"[INFO] Using model: {self.model_path}")
