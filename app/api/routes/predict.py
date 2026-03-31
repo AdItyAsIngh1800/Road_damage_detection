@@ -6,14 +6,18 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
 
 from app.services.inference_service import InferenceService
+from src.common.constants import CANONICAL_MODEL_PATH
 
 router = APIRouter()
 templates = Jinja2Templates(directory="app/templates")
 
-MODEL_PATH = Path("models/checkpoints/rdd2022_safe_best.pt")
+MODEL_PATH = CANONICAL_MODEL_PATH
 
 if not MODEL_PATH.exists():
-    raise RuntimeError(f"Model not found at {MODEL_PATH}")
+    raise RuntimeError(
+        f"Model not found at {MODEL_PATH}. "
+        "Run training first or copy a trained best.pt to the canonical checkpoint path."
+    )
 
 inference_service = InferenceService(model_path=MODEL_PATH)
 
