@@ -9,6 +9,7 @@ from app.api.routes.predict import router as predict_router
 from app.api.routes.prediction import router as prediction_router
 from app.db.models import detection, prediction
 from app.db.session import Base, engine
+from app.api.routes.batch_detail import router as batch_detail_router
 
 Base.metadata.create_all(bind=engine)
 
@@ -26,3 +27,4 @@ app.include_router(history_router, tags=["History"])
 app.include_router(prediction_router, tags=["Prediction Detail"])
 app.include_router(dashboard_router, tags=["Dashboard"])
 app.include_router(batch_predict_router, tags=["Batch Prediction"])
+app.include_router(batch_detail_router, tags=["Batch Detail"])
