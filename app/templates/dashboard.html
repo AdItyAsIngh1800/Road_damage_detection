@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analytics Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="container">
+    <h1>Analytics Dashboard</h1>
+
+    <a href="/" class="back-link">← Back to Home</a>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Total Predictions</h3>
+            <p>{{ total_predictions }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Detections</h3>
+            <p>{{ total_detections }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Avg Confidence</h3>
+            <p>{{ avg_confidence }}</p>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <h2>Damage Distribution</h2>
+        <canvas id="chart"></canvas>
+    </div>
+</div>
+
+<script>
+const ctx = document.getElementById('chart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: {{ class_labels | safe }},
+        datasets: [{
+            label: 'Detections',
+            data: {{ class_values | safe }},
+        }]
+    }
+});
+</script>
+
+</body>
+</html>
