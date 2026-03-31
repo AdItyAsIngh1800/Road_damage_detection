@@ -12,6 +12,7 @@
         <a href="/batch" class="back-link">← Back to Batch Upload</a>
 
         <div class="detections-card">
+            <p><strong>Batch ID:</strong> {{ batch_id }}</p>
             <p><strong>Total Images:</strong> {{ total_images }}</p>
             <p><strong>Confidence Threshold:</strong> {{ confidence }}</p>
         </div>
@@ -35,6 +36,7 @@
                     </div>
 
                     <div class="detections-card">
+                        <p><strong>Prediction ID:</strong> {{ result.prediction_id }}</p>
                         <p><strong>Detections:</strong> {{ result.detections | length }}</p>
 
                         {% if result.summary %}
