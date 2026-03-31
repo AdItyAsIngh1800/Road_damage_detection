@@ -4,12 +4,11 @@ import argparse
 import sys
 from pathlib import Path
 
-# Fix imports when running script directly
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.common.constants import OUTPUTS_DIR
+from src.common.constants import CANONICAL_MODEL_PATH, OUTPUTS_DIR
 from src.inference.predictor import RoadDamagePredictor
 from src.inference.visualizer import PredictionVisualizer
 
@@ -25,7 +24,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--model",
         type=str,
-        default=str(PROJECT_ROOT / "runs" / "detect" / "rdd2022_safe" / "weights" / "best.pt"),
+        default=str(CANONICAL_MODEL_PATH),
         help="Path to trained YOLO model",
     )
     parser.add_argument(
@@ -47,6 +46,8 @@ def main() -> None:
     args = parse_args()
 
     image_path = Path(args.image)
+    model_path = Path(args.model)
+
     if not image_path.exists():
         raise FileNotFoundError(f"Input image not found: {image_path}")
 
@@ -55,10 +56,6 @@ def main() -> None:
             f"Expected a single image file, but got: {image_path}. "
             "Pass a file path like data/raw/val/images/000001.jpg"
         )
-    model_path = Path(args.model)
-
-    if not image_path.exists():
-        raise FileNotFoundError(f"Input image not found: {image_path}")
 
     if not model_path.exists():
         raise FileNotFoundError(f"Model file not found: {model_path}")
