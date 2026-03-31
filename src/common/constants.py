@@ -38,5 +38,5 @@ NUM_CLASSES = len(CLASS_ID_TO_NAME)
 DEFAULT_CONFIDENCE_THRESHOLD = 0.25
 DEFAULT_IMAGE_SIZE = 640
 
-# Use the already-trained saved run as the canonical model for now
+# Active model: existing trained saved run
 CANONICAL_MODEL_PATH = RUNS_DIR / "rdd2022_safe" / "weights" / "best.pt"
