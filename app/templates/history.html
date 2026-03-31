@@ -15,20 +15,31 @@
         {% if groups %}
             {% for batch_id, items in groups.items() %}
             <div class="batch-card">
+
+                <!-- HEADER -->
                 <div class="history-header">
-                    <span>
+                    <div>
                         {% if batch_id.startswith("single-") %}
-                            Single Prediction
+                            <strong>Single Prediction</strong>
                         {% else %}
-                            Batch: {{ batch_id }}
+                            <strong>
+                                <a href="/batch/{{ batch_id }}" class="batch-link">
+                                    Batch: {{ batch_id }}
+                                </a>
+                            </strong>
                         {% endif %}
-                    </span>
-                    <span>Total Items: {{ items | length }}</span>
+                    </div>
+
+                    <div>
+                        Total Items: {{ items | length }}
+                    </div>
                 </div>
 
+                <!-- GRID -->
                 <div class="history-grid">
                     {% for item in items %}
                     <a href="/prediction/{{ item.id }}" class="history-card">
+
                         <div class="history-images">
                             <div>
                                 <p>Input</p>
@@ -40,9 +51,11 @@
                                 <img src="{{ item.output_path }}" alt="Output image" />
                             </div>
                         </div>
+
                     </a>
                     {% endfor %}
                 </div>
+
             </div>
             {% endfor %}
         {% else %}

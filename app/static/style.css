@@ -294,3 +294,12 @@ th {
     border-radius: 8px;
     border: 1px solid #ccc;
 }
+
+.batch-link {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.batch-link:hover {
+    text-decoration: underline;
+}
