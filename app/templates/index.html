@@ -9,14 +9,18 @@
 <body>
     <div class="container">
         <h1>Road Damage Detection</h1>
-        <p class="subtitle">Upload a road image to detect cracks, potholes, and other surface damage.</p>
+        <p class="subtitle">
+            Upload a road image to detect cracks, potholes, and surface damage.
+        </p>
 
+        <!-- Upload Form -->
         <form action="/predict" method="post" enctype="multipart/form-data" class="upload-form">
             <input type="hidden" name="response_type" value="html" />
 
             <label for="file" class="file-label">Choose an image</label>
             <input type="file" id="file" name="file" accept="image/*" required />
 
+            <!-- Confidence Slider -->
             <label for="confidence">
                 Confidence Threshold: <span id="confValue">0.25</span>
             </label>
@@ -34,15 +38,19 @@
             <button type="submit">Run Prediction</button>
         </form>
 
-        <div style="margin-top: 20px;">
-            <a href="/history" class="back-link">View Prediction History →</a>
+        <!-- Navigation Section -->
+        <div class="nav-links">
+            <a href="/history" class="nav-btn">📂 View Prediction History</a>
+            <a href="/dashboard" class="nav-btn">📊 View Analytics Dashboard</a>
         </div>
 
+        <!-- Hint -->
         <div class="hint">
             You can also use the API through Swagger docs at <code>/docs</code>.
         </div>
     </div>
 
+    <!-- JS -->
     <script>
         function updateConf(val) {
             document.getElementById("confValue").innerText = val;
