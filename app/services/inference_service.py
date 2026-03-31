@@ -16,7 +16,7 @@ class InferenceService:
         self.predictor = RoadDamagePredictor(model_path=model_path)
         self.visualizer = PredictionVisualizer()
 
-    def predict_image(self, image_path: Path, confidence: float = 0.25) -> Dict[str, Any]:
+    def predict_image(self,image_path: Path,confidence: float = 0.25,batch_id: str | None = None,) -> Dict[str, Any]:
         detections = self.predictor.predict_with_conf(image_path, confidence)
 
         output_path = OUTPUTS_DIR / "predictions" / f"{image_path.stem}_api.jpg"
@@ -33,6 +33,7 @@ class InferenceService:
             prediction = Prediction(
                 image_path=str(image_path),
                 output_path=str(output_path),
+                batch_id=batch_id,
             )
             db.add(prediction)
             db.commit()
