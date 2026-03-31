@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import shutil
+import uuid
 from pathlib import Path
 from typing import List
 
@@ -8,7 +9,6 @@ from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
 
-from app.services.batch_inference_service import BatchInferenceService
 from app.services.inference_service import InferenceService
 from src.common.constants import CANONICAL_MODEL_PATH
 
@@ -24,7 +24,6 @@ if not MODEL_PATH.exists():
     )
 
 inference_service = InferenceService(model_path=MODEL_PATH)
-batch_inference_service = BatchInferenceService(inference_service=inference_service)
 
 UPLOAD_DIR = Path("outputs/uploads")
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
@@ -65,15 +64,22 @@ async def predict_batch(
         if not saved_paths:
             raise HTTPException(status_code=400, detail="No valid files uploaded")
 
-        results = batch_inference_service.predict_images(
-            image_paths=saved_paths,
-            confidence=confidence,
-        )
+        batch_id = str(uuid.uuid4())
+
+        results = []
+        for path in saved_paths:
+            result = inference_service.predict_image(
+                image_path=path,
+                confidence=confidence,
+                batch_id=batch_id,
+            )
+            results.append(result)
 
         if response_type == "json":
             return JSONResponse(
                 content={
                     "status": "success",
+                    "batch_id": batch_id,
                     "count": len(results),
                     "data": results,
                 }
@@ -87,6 +93,7 @@ async def predict_batch(
                 "results": results,
                 "confidence": confidence,
                 "total_images": len(results),
+                "batch_id": batch_id,
             },
         )
 
