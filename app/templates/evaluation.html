@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Model Evaluation</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Model Evaluation Dashboard</h1>
+
+    <a href="/" class="back-link">← Back to Home</a>
+
+    <div class="eval-section">
+        <h2>Confusion Matrix</h2>
+        <img src="{{ confusion_matrix }}" class="eval-img">
+    </div>
+
+    <div class="eval-section">
+        <h2>Training Metrics</h2>
+        <img src="{{ results_plot }}" class="eval-img">
+    </div>
+
+    <div class="eval-section">
+        <h2>Precision-Recall Curve</h2>
+        <img src="{{ pr_curve }}" class="eval-img">
+    </div>
+
+    <div class="eval-section">
+        <h2>F1 Score Curve</h2>
+        <img src="{{ f1_curve }}" class="eval-img">
+    </div>
+</div>
+</body>
+</html>
