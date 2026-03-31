@@ -1,5 +1,5 @@
 from collections import Counter
-from typing import Dict
+from typing import Dict, List
 
 from sqlalchemy.orm import Session
 
@@ -17,19 +17,19 @@ class AnalyticsService:
 
         total_detections = len(detections)
 
-        class_counts = Counter([d.class_id for d in detections])
+        class_counts = Counter(int(str(d.class_id)) for d in detections)
 
-        confidence_values = [d.confidence for d in detections]
+        confidence_values: List[float] = [float(str(d.confidence)) for d in detections]
 
-        avg_confidence = (
+        avg_confidence: float = (
             sum(confidence_values) / len(confidence_values)
             if confidence_values
-            else 0
+            else 0.0
         )
 
         return {
-            "total_predictions": predictions_count,
+            "total_predictions": int(predictions_count),
             "total_detections": total_detections,
             "class_distribution": dict(class_counts),
-            "avg_confidence": round(avg_confidence, 3),
+            "avg_confidence": round(float(avg_confidence), 3),
         }
