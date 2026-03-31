@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Batch Prediction Results</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>Batch Prediction Results</h1>
+        <a href="/batch" class="back-link">← Back to Batch Upload</a>
+
+        <div class="detections-card">
+            <p><strong>Total Images:</strong> {{ total_images }}</p>
+            <p><strong>Confidence Threshold:</strong> {{ confidence }}</p>
+        </div>
+
+        {% if results %}
+            <div class="batch-grid">
+                {% for result in results %}
+                <div class="batch-card">
+                    <h2>Image {{ loop.index }}</h2>
+
+                    <div class="image-grid">
+                        <div class="image-card">
+                            <h3>Input</h3>
+                            <img src="{{ result.image_path }}" alt="Input image" />
+                        </div>
+
+                        <div class="image-card">
+                            <h3>Output</h3>
+                            <img src="{{ result.output_path }}" alt="Predicted image" />
+                        </div>
+                    </div>
+
+                    <div class="detections-card">
+                        <p><strong>Detections:</strong> {{ result.detections | length }}</p>
+
+                        {% if result.summary %}
+                            <div class="summary-grid">
+                                {% for key, value in result.summary.items() %}
+                                <div class="summary-card">
+                                    <h3>{{ key }}</h3>
+                                    <p>{{ value }}</p>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <p>No detections found.</p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No results found.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
