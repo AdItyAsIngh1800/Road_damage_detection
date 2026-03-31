@@ -3,6 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <title>Model Evaluation</title>
+    <div class="stats-grid">
+    <div class="stat-card">
+        <h3>Precision</h3>
+        <p>{{ precision }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Recall</h3>
+        <p>{{ recall }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>mAP@50</h3>
+        <p>{{ map50 }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>mAP@50-95</h3>
+        <p>{{ map5095 }}</p>
+    </div>
+</div>
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
