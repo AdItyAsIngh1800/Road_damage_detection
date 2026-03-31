@@ -17,7 +17,7 @@ def main() -> None:
 
     if not model_path.exists():
         raise FileNotFoundError(
-            f"Canonical model not found: {model_path}. Run training first or copy best.pt there."
+            f"Model not found: {model_path}. Expected existing trained run weights."
         )
 
     evaluator = ModelEvaluator(model_path=model_path)
