@@ -16,7 +16,7 @@ MODEL_PATH = CANONICAL_MODEL_PATH
 if not MODEL_PATH.exists():
     raise RuntimeError(
         f"Model not found at {MODEL_PATH}. "
-        "Run training first or copy a trained best.pt to the canonical checkpoint path."
+        "Expected existing trained run at runs/detect/rdd2022_safe/weights/best.pt"
     )
 
 inference_service = InferenceService(model_path=MODEL_PATH)
