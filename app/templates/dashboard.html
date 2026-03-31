@@ -32,17 +32,20 @@
 
         <div class="chart-container">
             <h2>Damage Distribution</h2>
-            <canvas id="chart"></canvas>
+            <canvas
+                id="chart"
+                data-labels='{{ class_labels | tojson }}'
+                data-values='{{ class_values | tojson }}'
+            ></canvas>
         </div>
     </div>
 
     <script>
-        const classLabels = {{ class_labels | tojson }};
-        const classValues = {{ class_values | tojson }};
+        const chartCanvas = document.getElementById("chart");
+        const classLabels = JSON.parse(chartCanvas.dataset.labels);
+        const classValues = JSON.parse(chartCanvas.dataset.values);
 
-        const ctx = document.getElementById("chart");
-
-        new Chart(ctx, {
+        new Chart(chartCanvas, {
             type: "bar",
             data: {
                 labels: classLabels,
