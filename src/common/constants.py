@@ -38,5 +38,5 @@ NUM_CLASSES = len(CLASS_ID_TO_NAME)
 DEFAULT_CONFIDENCE_THRESHOLD = 0.25
 DEFAULT_IMAGE_SIZE = 640
 
-# Canonical model path used everywhere
-CANONICAL_MODEL_PATH = CHECKPOINTS_DIR / "rdd2022_best.pt"
+# Use the already-trained saved run as the canonical model for now
+CANONICAL_MODEL_PATH = RUNS_DIR / "rdd2022_safe" / "weights" / "best.pt"
