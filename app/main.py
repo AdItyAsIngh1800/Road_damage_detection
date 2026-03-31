@@ -1,16 +1,16 @@
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
+from app.api.routes.batch_detail import router as batch_detail_router
 from app.api.routes.batch_predict import router as batch_predict_router
 from app.api.routes.dashboard import router as dashboard_router
+from app.api.routes.evaluation import router as evaluation_router
 from app.api.routes.health import router as health_router
 from app.api.routes.history import router as history_router
 from app.api.routes.predict import router as predict_router
 from app.api.routes.prediction import router as prediction_router
 from app.db.models import detection, prediction
 from app.db.session import Base, engine
-from app.api.routes.batch_detail import router as batch_detail_router
-from app.api.routes.evaluation import router as evaluation_router
 
 Base.metadata.create_all(bind=engine)
 
@@ -21,6 +21,7 @@ app = FastAPI(
 
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
 app.mount("/outputs", StaticFiles(directory="outputs"), name="outputs")
+app.mount("/runs", StaticFiles(directory="runs"), name="runs")
 
 app.include_router(health_router, prefix="/health", tags=["Health"])
 app.include_router(predict_router, tags=["Prediction"])
