@@ -187,3 +187,21 @@ th {
     font-size: 1.4rem;
     font-weight: bold;
 }
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: #f3f4f6;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.chart-container {
+    margin-top: 30px;
+}
